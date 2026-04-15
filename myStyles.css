@@ -1,0 +1,30 @@
+p{
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#top{
+    text-decoration: underline;
+    text-align: center;
+}
+
+.heading{
+    font-size: 20px;
+}
+
+#media {
+    margin-top: 20px;
+}
+
+.emphasizedText{
+    font-style: italic;
+    color:palevioletred;
+}
+
+body{
+    background-color:aliceblue;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    border: 5px solid black;
+    margin: 20px;
+    padding: 20px;
+}

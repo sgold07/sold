@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Wordle</title>
+<a href="fromScratch.html">Return Home</a>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4f4f4;
+  }
+
+  h1 {
+    margin-top: 20px;
+  }
+
+  #board {
+    margin: 20px auto;
+    display: grid;
+    grid-template-rows: repeat(6, 60px);
+    gap: 5px;
+    width: 320px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    gap: 5px;
+  }
+
+  .tile {
+    border: 2px solid #ccc;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 60px;
+    text-transform: uppercase;
+    background: white;
+  }
+
+  .green { background: #6aaa64; color: white; }
+  .yellow { background: #c9b458; color: white; }
+  .gray { background: #787c7e; color: white; }
+
+  input {
+    padding: 10px;
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+
+  button {
+    padding: 10px 15px;
+    margin-left: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  #message {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Mini Wordle</h1>
+
+<div id="board"></div>
+
+<input type="text" id="guessInput" maxlength="5" placeholder="Enter 5-letter word">
+<button onclick="submitGuess()">Guess</button>
+
+<div id="message"></div>
+
+<script>
+  const words = ["APPLE", "GRAPE", "PLANT", "CHAIR", "BREAD", "LIGHT", "SWEET"];
+  const answer = words[Math.floor(Math.random() * words.length)];
+
+  let currentRow = 0;
+  const maxRows = 6;
+
+  const board = document.getElementById("board");
+
+  // Create board
+  for (let i = 0; i < maxRows; i++) {
+    const row = document.createElement("div");
+    row.classList.add("row");
+
+    for (let j = 0; j < 5; j++) {
+      const tile = document.createElement("div");
+      tile.classList.add("tile");
+      row.appendChild(tile);
+    }
+
+    board.appendChild(row);
+  }
+
+  function submitGuess() {
+    const input = document.getElementById("guessInput");
+    const guess = input.value.toUpperCase();
+
+    if (guess.length !== 5) {
+      alert("Enter a 5-letter word!");
+      return;
+    }
+
+    if (currentRow >= maxRows) return;
+
+    const row = board.children[currentRow].children;
+
+    for (let i = 0; i < 5; i++) {
+      row[i].textContent = guess[i];
+
+      if (guess[i] === answer[i]) {
+        row[i].classList.add("green");
+      } else if (answer.includes(guess[i])) {
+        row[i].classList.add("yellow");
+      } else {
+        row[i].classList.add("gray");
+      }
+    }
+
+    if (guess === answer) {
+      document.getElementById("message").textContent = "You got it!";
+      return;
+    }
+
+    currentRow++;
+    input.value = "";
+
+    if (currentRow === maxRows) {
+      document.getElementById("message").textContent = "Game over! Word was: " + answer;
+    }
+  }
+</script>
+
+</body>
+</html>
